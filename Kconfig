@@ -1,0 +1,71 @@
+# SPDX-License-Identifier: Apache-2.0
+
+menu "Application"
+
+config APP_MQTT_HOST
+	string "Default MQTT broker host (name, .local name or IPv4)"
+	default "homeassistant.local"
+
+config APP_MQTT_PORT
+	int "Default MQTT broker port"
+	default 1883
+
+config APP_MQTT_TOPIC_PREFIX
+	string "Default topic prefix; the device ID is appended"
+	default "wmeter"
+
+config APP_HA_DISCOVERY_PREFIX
+	string "Default Home Assistant discovery prefix"
+	default "homeassistant"
+
+config APP_LPR_UL
+	int "Default volume per Revolution in microlitres"
+	range 1 10000000
+	default 100000
+	help
+	  What one Revolution of the meter's coupling magnet is worth. A guess
+	  until calibrated: draw a known volume between `meter cal start` and
+	  `meter cal end <litres>`.
+	  Runtime: settings key app/lpr (µL), shell `meter lpr <litres>`, Home
+	  Assistant (Litres per revolution) or the configuration page.
+
+config APP_MIN_AMP
+	int "Default minimum swing that counts, raw counts"
+	range 0 20000
+	default 300
+	help
+	  Peak-to-peak swing of the magnetometer axis below which nothing is
+	  counted (2 G range: 120 counts per microtesla). Set it between the
+	  noise with no water running and the swing with water running
+	  (`meter raw`).
+	  Runtime: settings key app/min_amp, shell `meter minamp <n>`, Home
+	  Assistant (Minimum swing) or the configuration page.
+
+config APP_NTP_SERVER
+	string "Default NTP server"
+	default "pool.ntp.org"
+	help
+	  Asked when the router offers no NTP server by DHCP (option 42), or
+	  that one fails. Empty: only DHCP's.
+	  Runtime: settings key app/ntp, shell `clock server <host>` or the
+	  configuration page.
+
+config APP_TZ
+	string "Default time zone (POSIX TZ string)"
+	default "CET-1CEST,M3.5.0,M10.5.0/3"
+	help
+	  Central European Time with EU daylight saving. Examples:
+	  GMT0BST,M3.5.0/1,M10.5.0 (UK), EET-2EEST,M3.5.0/3,M10.5.0/4, UTC0.
+	  Runtime: settings key app/tz, shell `clock tz <TZ>` or the
+	  configuration page.
+
+config APP_FW_URL
+	string "Default HTTP FOTA image URL"
+	default "http://homeassistant.local:8123/local/wmeter/zephyr-water-meter.signed.bin"
+	help
+	  Plain HTTP on the LAN; Home Assistant serves /config/www as /local/.
+	  Runtime: settings key app/fw_url or shell `fota url <url>`.
+
+endmenu
+
+source "Kconfig.zephyr"

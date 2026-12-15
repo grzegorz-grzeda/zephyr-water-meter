@@ -1,0 +1,21 @@
+/*
+ * nanoESP32-C6 v1.0 (as zephyr-ha-led) with a QMC5883L magnetometer (GY-271
+ * module) on I2C0: SDA GPIO6, SCL GPIO7 (the board's default pins), address
+ * 0x0d, 400 kHz. Its DRDY output goes to GPIO18 (no strapping, JTAG, USB,
+ * UART0 or flash pin), active high, one pulse per sample (200 Hz).
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+	zephyr,user {
+		drdy-gpios = <&gpio0 18 GPIO_ACTIVE_HIGH>;
+	};
+};
+
+&i2c0 {
+	status = "okay";
+	clock-frequency = <I2C_BITRATE_FAST>;
+};

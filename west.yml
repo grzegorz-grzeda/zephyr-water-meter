@@ -1,0 +1,23 @@
+# West manifest for building this app on its own (CI, fresh checkouts):
+#   west init -l zephyr-water-meter && west update && west blobs fetch hal_espressif
+# Zephyr is pinned to the commit the app is developed and tested against.
+manifest:
+  self:
+    path: zephyr-water-meter
+
+  remotes:
+    - name: zephyrproject-rtos
+      url-base: https://github.com/zephyrproject-rtos
+
+  projects:
+    - name: zephyr
+      remote: zephyrproject-rtos
+      revision: decee24b4fbc5aa221194cde98bb183639840de8 # v4.5.0-1406
+      import:
+        name-allowlist:
+          - hal_espressif
+          - mbedtls
+          - mcuboot
+          - picolibc
+          - tf-psa-crypto
+          - zcbor

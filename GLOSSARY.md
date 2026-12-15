@@ -1,0 +1,22 @@
+# Glossary
+
+- **Revolution**: one turn of the meter's coupling magnet, seen as one period of the magnetometer signal; the unit everything is counted in.
+- **Litres per revolution** (LPR): the volume one Revolution is worth (`app/lpr`, stored in µL); found by Calibration.
+- **Calibration**: drawing a known volume between `meter cal start` and `meter cal end <litres>`; LPR = litres / Revolutions.
+- **Reading**: the meter total in m³, kept in µL in `state/total`; set from the dial with Set reading.
+- **Swing**: peak-to-peak range of a magnetometer axis over the last ~20 s, raw counts (2 G range: 120 counts per µT).
+- **Minimum swing**: `app/min_amp`; below it nothing counts (noise with no water).
+- **Envelope**: per-axis lowest and highest value, relaxing slowly towards the signal; its middle is the centre the Schmitt trigger counts around.
+- **Flow**: volume of the last 10 s, in L/min.
+- **Device ID**: the chip's hardware ID (Wi-Fi MAC) in lowercase hex; names topics, HA entities and the mDNS host.
+- **Discovery**: Home Assistant MQTT discovery; retained config messages that create the entities.
+- **FOTA**: firmware update over the network: SMP upload from a PC or HTTP download from HA into slot 1, MCUboot swap, confirm after MQTT.
+- **SMP**: Simple Management Protocol (MCUmgr), here over UDP port 1337.
+- **HTTP API**: `GET /api/meter` on the device's web server, the meter's JSON for scripts.
+- **API token**: the HTTP API's secret (`app/api_token`, sent as `Authorization: Bearer`); shown once, the API is off without one.
+- **Setup mode**: open AP `wmeter-<last 6 of the device ID>` with the configuration page, when no Wi-Fi network is stored.
+- **Factory reset**: erasing the settings partition (Wi-Fi, MQTT, admin password, Reading) with a 10 s BOOT hold.
+- **Image confirmation**: marking a new MCUboot image permanent; done after the first MQTT connection.
+- **Task watchdog**: per-task deadlines (system work queue, meter thread, MQTT thread) that reboot the device when missed.
+- **Downgrade prevention**: MCUboot refuses an image with a lower version than the running one.
+- **Wall clock**: date and time from SNTP; unknown after a boot until the first sync.
