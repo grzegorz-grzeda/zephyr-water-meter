@@ -39,7 +39,7 @@ Start with [CLAUDE.md](../CLAUDE.md) (project profile, rules), then [agents/deve
 | id | title | spec | status |
 |---|---|---|---|
 | [ISSUE-0001](issues/0001-hardware-bring-up.md) | Bring-up at the meter, calibration, Energy dashboard | SPEC-0001 | ready |
-| [ISSUE-0002](issues/0002-own-signing-key.md) | Own signing keys instead of MCUboot's development key | SPEC-0002 | ready |
+| [ISSUE-0002](issues/0002-own-signing-key.md) | Own signing key instead of MCUboot's development key | SPEC-0002 | ready |
 | [ISSUE-0003](issues/0003-tls-and-device-identity.md) | TLS for MQTT and the configuration page, per-device MQTT identity | SPEC-0002 | ready |
 | [ISSUE-0004](issues/0004-secure-boot-flash-encryption.md) | Secure boot and flash encryption on a spare board | SPEC-0002 | ready |
 | [ISSUE-0005](issues/0005-authenticated-image-upload.md) | No unauthenticated image upload over SMP | SPEC-0002 | ready |
